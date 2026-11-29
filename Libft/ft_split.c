@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alex <alex@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:33:56 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/26 15:04:06 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/11/27 19:02:41 by alex             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <unistd.h>
-#include <stdio.h>
 #include <stdlib.h>
 
 static size_t	readword(char const *str, char c)
@@ -24,87 +22,85 @@ static size_t	readword(char const *str, char c)
 	wordcount = 0;
 	while (str[i])
 	{
-		while(str[i] != '\0' && str[i] == c)
+		while (str[i] != '\0' && str[i] == c)
 			i++;
 		if (str[i])
 		{
 			wordcount++;
-		while(str[i] != '\0' && str[i] != c)
-			i++;
+			while (str[i] != '\0' && str[i] != c)
+				i++;
 		}
 	}
-	printf("%zu\n", wordcount);
-	return(wordcount);
+	return (wordcount);
+}
+
+static char	**free_all(char **arrayfull, size_t j)
+{
+	while (j > 0)
+	{
+		j--;
+		free(arrayfull[j]);
+	}
+	free(arrayfull);
+	return (NULL);
+}
+
+static char	*copy_word(char const *s, char c, size_t *itwo)
+{
+	char	*word;
+	size_t	wordlen;
+	size_t	i;
+
+	wordlen = 0;
+	while (s[*itwo + wordlen] != '\0' && s[*itwo + wordlen] != c)
+		wordlen++;
+	word = malloc((wordlen + 1) * sizeof(char));
+	if (!word)
+		return (NULL);
+	i = 0;
+	while (i < wordlen)
+	{
+		word[i] = s[*itwo];
+		(*itwo)++;
+		i++;
+	}
+	word[i] = '\0';
+	return (word);
+}
+
+static char	**short_split(char const *s, char c, char **arrayfull)
+{
+	size_t	j;
+	size_t	itwo;
+
+	j = 0;
+	itwo = 0;
+	while (s[itwo])
+	{
+		while (s[itwo] != '\0' && s[itwo] == c)
+			itwo++;
+		if (s[itwo])
+		{
+			arrayfull[j] = copy_word(s, c, &itwo);
+			if (!arrayfull[j])
+				return (free_all(arrayfull, j));
+			j++;
+		}
+	}
+	arrayfull[j] = NULL;
+	return (arrayfull);
 }
 
 char	**ft_split(char const *s, char c)
 {
 	char	**arrayfull;
-	size_t	i;
-    size_t  j;
-    size_t	itwo;
 	size_t	wordcount;
-    size_t  wordlen;
 
-    /*if( = 0) //comprobacion de errores por hacer
-	{
-		n = malloc(1);
-		n[0] = '\0';
-		return(n);
-    }*/
-
-	i = 0;
-    j= 0;
+	if (!s)
+		return (NULL);
 	wordcount = readword(s, c);
-    arrayfull = malloc((wordcount + 1) * sizeof(char *));
-
-    while (s[i]) //contar y reservar caracteres de las palabras
-	{
-		while(s[i] != '\0' && s[i] == c)
-			i++;
-		if (s[i])
-		{
-            wordlen = 0;
-			while(s[i] != '\0' && s[i] != c)
-			{
-				wordlen++;
-                i++;
-			}
-            arrayfull[j] = malloc((wordlen + 1) * sizeof(char));
-            j++;
-		}
-	}
-    i = 0;
-    j = 0;
-    itwo = 0;
-    while (s[itwo]) //escribir las palabras en el array
-	{
-		while(s[itwo] != '\0' && s[itwo] == c)
-			itwo++;
-		if (s[itwo])
-		{
-			i = 0;
-			while(s[itwo] != '\0' && s[itwo] != c)
-			{
-                arrayfull[j][i] = s[itwo];
-                itwo++;
-                i++;
-			}
-            arrayfull[j][i] = '\0';
-			j++;
-		}
-	}
-
-	write(1, &wordcount, 1);
-
-	return(arrayfull);
+	arrayfull = malloc((wordcount + 1) * sizeof(char *));
+	if (!arrayfull)
+		return (NULL);
+	return (short_split(s, c, arrayfull));
 }
-/*
-int main()
-{
-	char const	str[] = "Hola      que tal?";
-	char		c = ' ';
-	readword(str, c);
-	return (0);
-}
-*/
