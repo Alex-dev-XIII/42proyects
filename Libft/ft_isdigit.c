@@ -6,9 +6,12 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 13:17:34 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/18 20:08:32 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:52:48 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+//Check for a digit.
+#include "libft.h"
 
 int	ft_isdigit(int c)
 {

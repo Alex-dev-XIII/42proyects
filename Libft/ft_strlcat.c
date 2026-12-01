@@ -6,11 +6,11 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 17:26:23 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/19 10:06:02 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:56:48 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <string.h>
+//Appends 'src' to 'dst' within size 'dstsize'; returns length.
 #include "libft.h"
 
 size_t	ft_strlcat(char *dst, const char *src, size_t size)

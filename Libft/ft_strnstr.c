@@ -6,13 +6,14 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 18:37:21 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/19 12:07:56 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:57:14 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <string.h>
+//Locates substring 'needle' in 'haystack' within 'len' bytes.
+#include "libft.h"
 
-static int	read_full( const char *big, const char *little, size_t i, size_t len)
+static int	read_ful( const char *big, const char *little, size_t i, size_t len)
 {
 	size_t	i2;
 	size_t	v;
@@ -45,7 +46,7 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 	{
 		if (big[i] == little[i2])
 		{
-			v = read_full(big, little, i, len);
+			v = read_ful(big, little, i, len);
 			if (v == 0)
 				return ((char *)&big[i]);
 		}

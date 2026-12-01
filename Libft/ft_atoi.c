@@ -6,9 +6,12 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 06:21:32 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/16 15:16:13 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:52:00 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+//Num string to integer.
+#include "libft.h"
 
 int	ft_atoi(const char *nptr)
 {
@@ -24,7 +27,7 @@ int	ft_atoi(const char *nptr)
 	if (nptr[i] == '-' || nptr[i] == '+')
 	{
 		if (nptr[i] == '-')
-			v = -1;
+			v = -v;
 		i++;
 	}
 	while (nptr[i] >= '0' && nptr[i] <= '9')

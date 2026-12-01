@@ -3,33 +3,34 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstmap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alex <alex@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:00:54 by alex              #+#    #+#             */
-/*   Updated: 2026/11/30 14:52:04 by alex             ###   ########.fr       */
+/*   Updated: 2026/12/01 14:22:56 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+//Creates a new list by applying 'f' to each node; frees on error.
 #include "libft.h"
 
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
-	t_list	*n_list;
-	t_list	*n_node;
+	t_list	*nlist;
+	t_list	*nnode;
 
 	if (!lst || !f || !del)
 		return (NULL);
-	n_list = NULL;
+	nlist = NULL;
 	while (lst)
 	{
-		n_node = ft_lstnew(f(lst->content));
-		if (!n_node)
+		nnode = ft_lstnew (f(lst->content));
+		if (!nnode)
 		{
-			ft_lstclear(&n_list, del);
+			ft_lstclear (&nlist, del);
 			return (NULL);
 		}
-		ft_lstadd_back(&n_list, n_node);
+		ft_lstadd_back (&nlist, nnode);
 		lst = lst->next;
 	}
-	return (n_list);
+	return (nlist);
 }

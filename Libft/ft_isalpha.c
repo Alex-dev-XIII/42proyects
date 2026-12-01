@@ -6,9 +6,12 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:53:54 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/18 20:07:34 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:52:39 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+//Check for an alphabetic character.
+#include "libft.h"
 
 int	ft_isalpha(int c)
 {

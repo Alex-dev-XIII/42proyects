@@ -6,11 +6,12 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 16:29:59 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/19 02:01:43 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:55:27 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <strings.h>
+//Copies 'n' bytes from 'src' to 'dest', handling overlap.
+#include "libft.h"
 
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {

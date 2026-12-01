@@ -6,13 +6,14 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:02:16 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/25 19:16:49 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:58:59 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+//Trims leading and trailing chars in 'set' from 's1' string.
 #include "libft.h"
 
-static int	in_set(char c, char const *set)
+static	int	in_set(char c, char const *set)
 {
 	size_t	i;
 
@@ -41,48 +42,3 @@ char	*ft_strtrim(char const *s1, char const *set)
 		end--;
 	return (ft_substr(s1, start, end - start));
 }
-
-/*
-char	*ft_strtrim(char const *s1, char const *set)
-{
-	char	*str;
-	size_t	i;
-	size_t	itwo;
-	size_t	a;
-	size_t	maxlen;
-	size_t	ithree;
-	int		v;
-
-	i = 0;
-	itwo = 0;
-	ithree = 0;
-	v = 1;
-	a = ft_strlen(s1) + 1;
-	maxlen = ft_strlen(set) - 1;
-	if (!s1 || !set)
-		return (NULL);
-	str = malloc(a);
-	if (!str)
-		return (NULL);
-	while(s1[i])
-	{
-		if (s1[i] == set[itwo])
-		{
-			v = 0;
-			if (itwo == maxlen)
-				itwo = 0;
-			else
-				itwo++;
-		}
-		else
-		{
-			str[ithree] = s1[i];
-			ithree++;
-			v = 1;
-		}
-		i++;
-	}
-	str[ithree] = '\0';
-	return (str);
-}
-*/

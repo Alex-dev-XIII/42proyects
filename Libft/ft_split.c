@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alex <alex@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 19:33:56 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/27 19:02:41 by alex             ###   ########.fr       */
+/*   Updated: 2026/12/01 19:56:02 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+//Splits string 's' into an array of words using delimiter 'c'.
 #include "libft.h"
-#include <stdlib.h>
 
 static size_t	readword(char const *str, char c)
 {

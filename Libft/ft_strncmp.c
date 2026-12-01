@@ -6,11 +6,12 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 13:10:19 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/19 11:37:13 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:57:09 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <string.h>
+//Compares up to 'n' characters of strings 's1' and 's2'.
+#include "libft.h"
 
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {

@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alex <alex@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 17:50:48 by alex              #+#    #+#             */
-/*   Updated: 2026/11/29 19:41:58 by alex             ###   ########.fr       */
+/*   Updated: 2026/12/01 19:54:38 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+//Integer to Array with Malloc.
 #include "libft.h"
-#include <stdlib.h>
 
 static int	num_len(long num)
 {

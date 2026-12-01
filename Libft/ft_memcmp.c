@@ -6,11 +6,12 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:47:26 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/19 01:08:23 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:55:16 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <string.h>
+//Compares the first 'n' bytes of two memory areas.
+#include "libft.h"
 
 int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {

@@ -6,11 +6,11 @@
 /*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:12:33 by alecarde          #+#    #+#             */
-/*   Updated: 2026/11/25 15:58:30 by alecarde         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:56:41 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "stdlib.h"
+//Concatenates 's1' and 's2' into a new allocated string.
 #include "libft.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -19,12 +19,8 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	size_t	i;
 	size_t	itwo;
 	size_t	c;
-	size_t	a;
-	size_t	b;
 
-	a = ft_strlen(s1);
-	b = ft_strlen(s2);
-	c = a + 1 + b;
+	c = ft_strlen(s1) + 1 + ft_strlen(s2);
 	s = malloc(c);
 	c = c - 1;
 	i = 0;

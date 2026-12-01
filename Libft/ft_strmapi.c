@@ -3,22 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strmapi.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alex <alex@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: alecarde <alecarde@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 20:17:43 by alex              #+#    #+#             */
-/*   Updated: 2026/11/30 10:30:32 by alex             ###   ########.fr       */
+/*   Updated: 2026/12/01 19:57:05 by alecarde         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
+//Applies 'f' to each char of 's' into a new allocated string.
 #include "libft.h"
 
-char f_example(unsigned int i, char b)
+char	f_example(unsigned int i, char b)
 {
 	return (i + b);
 }
 
-char *ft_strmapi(char const *s, char (*f)(unsigned int, char))
+char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
 	size_t	i;
 	size_t	s_len;
@@ -31,7 +31,7 @@ char *ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	}
 	s_len = ft_strlen(s);
 	str = malloc(ft_strlen(s) + 1);
-	while(i < s_len)
+	while (i < s_len)
 	{
 		str[i] = f(i, s[i]);
 		i++;
